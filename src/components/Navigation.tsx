@@ -143,6 +143,13 @@ const Navigation = () => {
               HuggingFace
             </a>
 
+            <Link
+              to="/terminal"
+              className="text-sm text-[#787774] hover:text-[#37352F] transition-colors"
+            >
+              Terminal
+            </Link>
+
             <button
               type="button"
               onClick={(e) => handleNavClick(e, "contact")}

@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/terminal", "destination": "/index.html" }],
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/(.*)",

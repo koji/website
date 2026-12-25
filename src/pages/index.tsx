@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import GoToTopButton from '@/components/GoToTopButton';
@@ -13,8 +13,15 @@ const WorkProjects = lazy(() =>
   import('@/components/WorkProjects').then((m) => ({ default: m.WorkProjects }))
 );
 
+// Sections below the fold stay out of the server render and the hydration render
+// so they match the prerendered HTML, which only contains navigation and hero.
+const subscribeToNothing = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export const Index = () => {
   const { hash } = useLocation();
+  const isHydrated = useSyncExternalStore(subscribeToNothing, getClientSnapshot, getServerSnapshot);
 
   useEffect(() => {
     if (!hash) return;
@@ -59,10 +66,14 @@ export const Index = () => {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <Suspense fallback={null}>
-          <About />
-          <WorkProjects />
-          <PersonalProjects />
-          <Contact />
+          {isHydrated && (
+            <>
+              <About />
+              <WorkProjects />
+              <PersonalProjects />
+              <Contact />
+            </>
+          )}
         </Suspense>
       </main>
 

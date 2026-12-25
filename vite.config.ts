@@ -5,42 +5,43 @@ import { defineConfig } from 'vite';
 import Sitemap from 'vite-plugin-sitemap';
 
 // https://vitejs.dev/config/
-export default defineConfig(() => ({
+export default defineConfig(({ isSsrBuild }) => ({
   server: {
     host: '::',
     port: 8080,
   },
   plugins: [
     react(),
-    Sitemap({
-      hostname: 'https://koji.thedev.id',
-      changefreq: 'monthly',
-      priority: 1.0,
-      generateRobotsTxt: true,
-      dynamicRoutes: ['/terminal'],
-      robots: [
-        {
-          userAgent: 'Googlebot',
-          allow: '/',
-        },
-        {
-          userAgent: 'Bingbot',
-          allow: '/',
-        },
-        {
-          userAgent: 'Twitterbot',
-          allow: '/',
-        },
-        {
-          userAgent: 'facebookexternalhit',
-          allow: '/',
-        },
-        {
-          userAgent: '*',
-          allow: '/',
-        },
-      ],
-    }),
+    !isSsrBuild &&
+      Sitemap({
+        hostname: 'https://koji.thedev.id',
+        changefreq: 'monthly',
+        priority: 1.0,
+        generateRobotsTxt: true,
+        dynamicRoutes: ['/terminal'],
+        robots: [
+          {
+            userAgent: 'Googlebot',
+            allow: '/',
+          },
+          {
+            userAgent: 'Bingbot',
+            allow: '/',
+          },
+          {
+            userAgent: 'Twitterbot',
+            allow: '/',
+          },
+          {
+            userAgent: 'facebookexternalhit',
+            allow: '/',
+          },
+          {
+            userAgent: '*',
+            allow: '/',
+          },
+        ],
+      }),
   ].filter(Boolean),
   resolve: {
     alias: {

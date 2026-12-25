@@ -39,24 +39,15 @@ const Hero = (): ReactNode => {
       <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto pt-24 pb-16">
         <p className="text-white/65 font-japanese text-lg mb-3 animate-fade-in">こんにちは</p>
 
-        <h1
-          className="text-[60px] sm:text-[72px] lg:text-[80px] font-semibold text-white tracking-[-2px] leading-[1.05] mb-6 animate-fade-in"
-          style={{ animationDelay: '0.15s' }}
-        >
+        <h1 className="text-[60px] sm:text-[72px] lg:text-[80px] font-semibold text-white tracking-[-2px] leading-[1.05] mb-6 animate-fade-in">
           I'm Koji
         </h1>
 
-        <p
-          className="text-[18px] text-white/80 leading-[1.5] mb-4 animate-fade-in"
-          style={{ animationDelay: '0.25s' }}
-        >
+        <p className="text-[18px] text-white/80 leading-[1.5] mb-4 animate-fade-in">
           Developer & Creator
         </p>
 
-        <p
-          className="text-[16px] text-white/60 max-w-xl mx-auto leading-[1.6] mb-10 animate-fade-in"
-          style={{ animationDelay: '0.35s' }}
-        >
+        <p className="text-[16px] text-white/60 max-w-xl mx-auto leading-[1.6] mb-10">
           Building digital experiences with modern web technologies, open-source contributions, and
           a passion for clean, accessible design.
         </p>
@@ -64,7 +55,7 @@ const Hero = (): ReactNode => {
         {/* CTA Buttons */}
         <div
           className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-6 animate-fade-in"
-          style={{ animationDelay: '0.45s' }}
+          style={{ animationDelay: '0.1s' }}
         >
           <button
             type="button"
@@ -82,14 +73,14 @@ const Hero = (): ReactNode => {
           </button>
         </div>
 
-        <div className="mb-16 animate-fade-in" style={{ animationDelay: '0.5s' }}>
+        <div className="mb-16 animate-fade-in" style={{ animationDelay: '0.15s' }}>
           <Link to="/terminal" className="text-sm text-white/60 hover:text-white transition-colors">
             or explore the terminal →
           </Link>
         </div>
 
         {/* Workspace Mockup Card */}
-        <div className="animate-fade-in" style={{ animationDelay: '0.55s' }}>
+        <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
           <WorkspaceMockup />
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import GoToTopButton from '@/components/GoToTopButton';
@@ -15,6 +15,13 @@ const WorkProjects = lazy(() =>
 
 export const Index = () => {
   const { hash } = useLocation();
+  // Sections below the fold stay out of the first render so SSR hydration
+  // matches the prerendered HTML, which only contains navigation and hero.
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!hash) return;
@@ -59,10 +66,14 @@ export const Index = () => {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <Suspense fallback={null}>
-          <About />
-          <WorkProjects />
-          <PersonalProjects />
-          <Contact />
+          {isMounted && (
+            <>
+              <About />
+              <WorkProjects />
+              <PersonalProjects />
+              <Contact />
+            </>
+          )}
         </Suspense>
       </main>
 

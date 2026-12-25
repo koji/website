@@ -112,7 +112,7 @@ src/
 
 `DESIGN.md` documents the Notion-inspired design system. `public/llm.txt` provides a short project summary for language models.
 
-Fonts are self-hosted from `public/fonts`. Inter (Latin) and Noto Sans JP (only the Japanese glyphs used in `src/`) are subsets; after adding new Japanese copy, regenerate them with `scripts/subset-fonts.sh`.
+Fonts are self-hosted from `public/fonts`. Paper Mono (ASCII), Inter (Latin) and Noto Sans JP (only the Japanese glyphs used in `src/`) are subsets; after adding new Japanese copy, regenerate them with `scripts/subset-fonts.sh`.
 
 ## Deployment
 

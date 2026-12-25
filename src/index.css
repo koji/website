@@ -1,13 +1,14 @@
+/* Self-hosted subsets (see scripts/subset-fonts.sh). Paper Mono is ASCII only
+   because it is used for the tech badges, Inter is Latin only, and Noto Sans JP
+   holds just the Japanese glyphs the site uses. */
 @font-face {
   font-family: 'Paper Mono';
-  src: url('/fonts/PaperMono[wght].woff2') format('woff2-variations');
-  font-weight: 100 800;
+  src: url('/fonts/PaperMono-subset.woff2') format('woff2-variations');
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 
-/* Self-hosted subsets (see scripts/subset-fonts.sh). Inter is Latin only, Noto
-   Sans JP holds just the Japanese glyphs the site uses. */
 @font-face {
   font-family: 'Inter';
   src: url('/fonts/Inter-latin.woff2') format('woff2-variations');

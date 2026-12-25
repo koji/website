@@ -2,6 +2,8 @@ import { ChevronUp } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
+import { preferredScrollBehavior } from '@/lib/utils';
+
 interface GoToTopButtonProps {
   className?: string;
   showAfter?: number; // Show button after scrolling this many pixels
@@ -76,7 +78,7 @@ const GoToTopButton = ({
     if (smoothScroll) {
       window.scrollTo({
         top: 0,
-        behavior: 'smooth',
+        behavior: preferredScrollBehavior(),
       });
     } else {
       window.scrollTo(0, 0);

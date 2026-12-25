@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import GoToTopButton from '@/components/GoToTopButton';
 import Hero from '@/components/Hero';
 import Navigation from '@/components/Navigation';
+import { preferredScrollBehavior } from '@/lib/utils';
 
 const About = lazy(() => import('@/components/About'));
 const Contact = lazy(() => import('@/components/Contact'));
@@ -24,7 +25,7 @@ export const Index = () => {
     const scrollToSection = (): boolean => {
       const element = document.getElementById(id);
       if (!element) return false;
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: preferredScrollBehavior() });
       return true;
     };
 

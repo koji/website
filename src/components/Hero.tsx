@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
+import { preferredScrollBehavior } from '@/lib/utils';
+
 import { DECORATIVE_DOTS } from '../types/hero';
 import { WorkspaceMockup } from './WorkspaceMockup';
 
 const handleScrollTo = (id: string) => {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  document.getElementById(id)?.scrollIntoView({ behavior: preferredScrollBehavior() });
 };
 
 const Hero = (): ReactNode => {

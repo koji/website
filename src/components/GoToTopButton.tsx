@@ -1,5 +1,5 @@
 import { ChevronUp } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
 import { preferredScrollBehavior } from '@/lib/utils';
@@ -33,17 +33,19 @@ const GoToTopButton = ({
   position = 'bottom-right',
 }: GoToTopButtonProps): ReactNode => {
   const [isVisible, setIsVisible] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressRingRef = useRef<SVGPathElement>(null);
+  const progressPercentRef = useRef(0);
 
   const updateScrollState = useCallback(() => {
     if (typeof window === 'undefined') return;
 
     const scrollTop = window.pageYOffset;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    const scrollPercent = Math.min(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0, 100);
 
+    progressPercentRef.current = scrollPercent;
+    progressRingRef.current?.setAttribute('stroke-dasharray', `${scrollPercent}, 100`);
     setIsVisible(scrollTop > showAfter);
-    setScrollProgress(Math.min(scrollPercent, 100));
   }, [showAfter]);
 
   useEffect(() => {
@@ -71,6 +73,17 @@ const GoToTopButton = ({
       }
     };
   }, [updateScrollState]);
+
+  // The ring mounts when the button first becomes visible, so sync it with the
+  // latest scroll percent once it is in the DOM.
+  useEffect(() => {
+    if (isVisible) {
+      progressRingRef.current?.setAttribute(
+        'stroke-dasharray',
+        `${progressPercentRef.current}, 100`
+      );
+    }
+  }, [isVisible]);
 
   const scrollToTop = () => {
     if (typeof window === 'undefined') return;
@@ -113,8 +126,8 @@ const GoToTopButton = ({
         animate-in slide-in-from-bottom-2 duration-300
         ${className}
       `}
-      aria-label={`Go to top (${Math.round(scrollProgress)}% scrolled)`}
-      title={`Go to top (${Math.round(scrollProgress)}% scrolled)`}
+      aria-label="Go to top"
+      title="Go to top"
     >
       {/* Scroll progress indicator - Circular progress ring */}
       {showScrollProgress && (
@@ -130,11 +143,12 @@ const GoToTopButton = ({
             d="M18 2.08 a 15.92 15.92 0 0 1 0 31.84 a 15.92 15.92 0 0 1 0 -31.84"
           />
           <path
-            className="stroke-current opacity-60 transition-[stroke-dasharray] duration-300 ease-out"
+            ref={progressRingRef}
+            className="stroke-current opacity-60"
             strokeWidth="2"
             strokeLinecap="round"
             fill="none"
-            strokeDasharray={`${scrollProgress}, 100`}
+            strokeDasharray="0, 100"
             d="M18 2.08 a 15.92 15.92 0 0 1 0 31.84 a 15.92 15.92 0 0 1 0 -31.84"
           />
         </svg>

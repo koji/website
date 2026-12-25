@@ -84,6 +84,12 @@ bun run test:run
 
 # Run React Doctor checks
 bun run doctor
+
+# Check bundle size budgets against dist/
+bun run size
+
+# Run Lighthouse CI against dist/ (needs Chrome)
+bun run lh:ci
 ```
 
 ## Development
@@ -128,7 +134,7 @@ The build artifacts are stored in `dist/`.
 
 ## CI
 
-- **Lint and Test** (`.github/workflows/lint-test.yml`): runs lint, tests, and build on pushes and pull requests to `main`
+- **Lint and Test** (`.github/workflows/lint-test.yml`): runs lint, tests, build, the bundle size budget (`.size-limit.json`), and Lighthouse CI (`.lighthouserc.json`) on pushes and pull requests to `main`
 - **React Doctor** (`.github/workflows/react-doctor.yml`): scans changed files and `main` for React issues
 - **CodeSee** (`.github/workflows/codesee-arch-diagram.yml`): generates an architecture diagram
 

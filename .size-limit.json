@@ -1,0 +1,19 @@
+[
+  {
+    "name": "JS (all chunks, gzip)",
+    "path": "dist/assets/*.js",
+    "limit": "120 kB",
+    "gzip": true
+  },
+  {
+    "name": "CSS (all chunks, gzip)",
+    "path": "dist/assets/*.css",
+    "limit": "10 kB",
+    "gzip": true
+  },
+  {
+    "name": "Fonts (woff2)",
+    "path": "dist/fonts/*.woff2",
+    "limit": "110 kB"
+  }
+]

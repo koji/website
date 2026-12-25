@@ -40,3 +40,16 @@ jobs:
 
       - name: Build
         run: bun run build
+
+      - name: Bundle size budget
+        run: bun run size
+
+      - name: Lighthouse CI
+        run: bun run lh:ci
+
+      - name: Upload Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: .lighthouseci

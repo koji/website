@@ -187,7 +187,9 @@ describe('GoToTopButton', () => {
     await waitFor(() => {
       const button = screen.getByRole('button');
       expect(button).toBeInTheDocument();
-      expect(button).toHaveAttribute('aria-label', expect.stringContaining('50%'));
+      expect(button).toHaveAttribute('aria-label', 'Go to top');
+      const progressRing = button.querySelectorAll('path')[1];
+      expect(progressRing).toHaveAttribute('stroke-dasharray', '50, 100');
     });
   });
 

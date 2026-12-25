@@ -6,6 +6,24 @@
   font-display: swap;
 }
 
+/* Self-hosted subsets (see scripts/subset-fonts.sh). Inter is Latin only, Noto
+   Sans JP holds just the Japanese glyphs the site uses. */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-latin.woff2') format('woff2-variations');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans JP';
+  src: url('/fonts/NotoSansJP-subset.woff2') format('woff2-variations');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

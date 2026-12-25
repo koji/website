@@ -112,6 +112,8 @@ src/
 
 `DESIGN.md` documents the Notion-inspired design system. `public/llm.txt` provides a short project summary for language models.
 
+Fonts are self-hosted from `public/fonts`. Inter (Latin) and Noto Sans JP (only the Japanese glyphs used in `src/`) are subsets; after adding new Japanese copy, regenerate them with `scripts/subset-fonts.sh`.
+
 ## Deployment
 
 The project deploys to Vercel. `vercel.json` rewrites `/terminal` to the SPA entry point and sets security and cache headers.

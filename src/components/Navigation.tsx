@@ -4,6 +4,7 @@ import type { MouseEvent, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import { Button } from '@/components/ui/button';
+import { preferredScrollBehavior } from '@/lib/utils';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -37,7 +38,7 @@ const Navigation = () => {
     const element = document.getElementById(sectionId);
     if (element) {
       window.history.pushState(null, '', `#${sectionId}`);
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: preferredScrollBehavior() });
     }
     setIsMenuOpen(false);
   };

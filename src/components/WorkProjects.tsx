@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { ProjectLink } from '@/components/ProjectLink';
 import { workProjects } from '@/data/workPrjData';
+import { preferredScrollBehavior } from '@/lib/utils';
 
 const companyTints: Record<string, { bg: string; text: string }> = {
   Opentrons: { bg: '#FEF0E4', text: '#C25A1C' },
@@ -98,7 +99,7 @@ export const WorkProjects = (): ReactNode => {
             type="button"
             onClick={() => {
               const element = document.getElementById('contact');
-              if (element) element.scrollIntoView({ behavior: 'smooth' });
+              if (element) element.scrollIntoView({ behavior: preferredScrollBehavior() });
             }}
             className="bg-[#7766E4] text-white rounded-[8px] px-[24px] py-[11px] text-sm font-medium hover:bg-[#6655D8] transition-colors"
           >

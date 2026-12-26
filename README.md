@@ -30,7 +30,7 @@ Live site: [koji.thedev.id](https://koji.thedev.id)
 
 ## Requirements
 
-- Node.js 24.22.1 and Bun 1.4.0 (pinned in `mise.toml`)
+- Node.js 24.22.1 and Bun 1.4.4 (pinned in `mise.toml`)
 
 Using [mise](https://mise.jdx.dev/) is optional but will install both versions:
 

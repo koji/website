@@ -78,7 +78,7 @@ module.exports = defineConfig({
     useAI: false,
     aiNumber: 1,
     themeColorCode: '',
-    scopes: ['.github', 'doc', 'main', 'other'],
+    scopes: ['.github', 'doc', 'main(src)', 'other', 'scripts'],
     allowCustomScopes: true,
     allowEmptyScopes: true,
     customScopesAlign: 'bottom',

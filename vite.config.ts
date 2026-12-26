@@ -5,14 +5,15 @@ import { defineConfig } from 'vite';
 import Sitemap from 'vite-plugin-sitemap';
 
 // https://vitejs.dev/config/
-export default defineConfig(({ isSsrBuild }) => ({
+export default defineConfig(({ command, isSsrBuild }) => ({
   server: {
     host: '::',
     port: 8080,
   },
   plugins: [
     react(),
-    !isSsrBuild &&
+    command === 'build' &&
+      !isSsrBuild &&
       Sitemap({
         hostname: 'https://koji.thedev.id',
         changefreq: 'monthly',

@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "build:dev": "vite build --mode development",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
@@ -49,7 +50,7 @@
     "postcss": "^8.4.47",
     "size-limit": "^14.3.0",
     "tailwindcss": "^3.4.11",
-    "typescript": "^5.5.3",
+    "typescript": "7.1.2",
     "vite": "8.4.5",
     "vite-plugin-sitemap": "^0.11.0",
     "vitest": "^5.1.2"
